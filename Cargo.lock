@@ -128,6 +128,7 @@ name = "app"
 version = "0.1.0"
 dependencies = [
  "laravel-rust",
+ "laravel-rust-social",
  "mimalloc",
  "serde",
  "serde_json",
@@ -2645,6 +2646,16 @@ dependencies = [
  "tokio",
  "ulid",
  "uuid",
+]
+
+[[package]]
+name = "laravel-rust-social"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d6caac42421e5056a279e25196dba91c73456ca7ac12bf784f083c82f3149653"
+dependencies = [
+ "laravel-rust",
+ "serde_json",
 ]
 
 [[package]]

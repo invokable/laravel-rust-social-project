@@ -1,6 +1,8 @@
 use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia, model};
 
+use laravel_rust_social::SocialServiceProvider;
+
 use crate::http::middleware::{HandleInertiaRequests, example_middleware};
 use crate::models::User;
 use crate::routes;
@@ -26,6 +28,9 @@ pub fn configure() -> ApplicationBuilder {
                 web.append(inertia::middleware(HandleInertiaRequests))
                     .append(example_middleware);
             });
+        })
+        .with_providers(|providers| {
+            providers.add(SocialServiceProvider);
         })
 }
 
