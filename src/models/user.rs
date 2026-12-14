@@ -7,12 +7,12 @@ use laravel::time::Timestamp;
 #[model]
 #[derive(Authenticatable)]
 pub struct User {
-    pub id: u64,
+    pub id: i64,
     pub name: String,
     pub email: String,
     pub email_verified_at: Option<Timestamp>,
     #[serde(skip)]
-    pub password: PasswordHash,
+    pub password: Option<PasswordHash>,
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
     pub provider: Option<Provider>,
