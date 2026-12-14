@@ -9,5 +9,7 @@ pub async fn redirect(Params(provider): Params<Provider>) -> laravel::Result<Red
 pub async fn callback(Params(provider): Params<Provider>) -> laravel::Result<Redirect> {
     let profile = social::user(provider).await?;
 
+    tracing::info!(profile.name);
+
     Ok(redirect!(welcome::show).with("status", profile.name))
 }
