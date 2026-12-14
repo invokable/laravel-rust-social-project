@@ -14,7 +14,7 @@ pub async fn callback(Params(provider): Params<Provider>, auth: Auth<User>) -> l
     let profile = social::user(provider).await?;
 
     let Some(user) = find_or_create_user(&profile).await? else {
-        laravel::abort(StatusCode::Ok);
+        laravel::abort!(StatusCode::Ok);
     };
 
     auth.login(&user).remember(true).await?;
