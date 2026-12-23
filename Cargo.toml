@@ -10,8 +10,8 @@ publish = false
 name = "app"
 
 [dependencies]
-laravel-rust = { version = "0.4", features = ["database-mysql", "database-sqlite", "redis", "sqs"] }
-laravel-rust-social = "0.2.0"
+laravel-rust = { version = "0.5", features = ["database-mysql", "database-sqlite", "redis", "sqs"] }
+laravel-rust-social = "0.3.0"
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
